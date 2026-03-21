@@ -1,13 +1,26 @@
 // src/routes/taskRoutes.js
+// API Route definitions
+
 const express = require('express');
 const router = express.Router();
 const taskController = require('../controllers/taskController');
 
-router.get('/tasks', (req, res, next) => taskController.getAllTasks(req, res, next));
-router.get('/tasks/stats', (req, res, next) => taskController.getStatistics(req, res, next));
-router.get('/tasks/:id', (req, res, next) => taskController.getTaskById(req, res, next));
-router.post('/tasks', (req, res, next) => taskController.createTask(req, res, next));
-router.put('/tasks/:id', (req, res, next) => taskController.updateTask(req, res, next));
-router.delete('/tasks/:id', (req, res, next) => taskController.deleteTask(req, res, next));
+// GET /api/tasks/stats - Statistics (ต้องอยู่ก่อน /:id)
+router.get('/stats', taskController.getStatistics.bind(taskController));
+
+// GET /api/tasks - Get all tasks
+router.get('/', taskController.getAllTasks.bind(taskController));
+
+// GET /api/tasks/:id - Get single task
+router.get('/:id', taskController.getTaskById.bind(taskController));
+
+// POST /api/tasks - Create task
+router.post('/', taskController.createTask.bind(taskController));
+
+// PUT /api/tasks/:id - Update task
+router.put('/:id', taskController.updateTask.bind(taskController));
+
+// DELETE /api/tasks/:id - Delete task
+router.delete('/:id', taskController.deleteTask.bind(taskController));
 
 module.exports = router;
